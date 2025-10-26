@@ -1,0 +1,103 @@
+.table-card {
+  padding: 20px;
+  border-radius: 8px;
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Products table styling for wider container */
+.products-table .table-card {
+  height: 300px;
+  padding: 20px;
+}
+
+.products-table .table-content {
+  flex: 1;
+  overflow: auto;
+}
+
+.products-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.products-table th {
+  text-align: left;
+  padding: 12px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.8;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.products-table td {
+  padding: 12px 8px;
+  font-size: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.products-table tr:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.table-card.dark-theme {
+  background-color: #2C2C2C;
+  color: #E0E0E0;
+}
+
+.table-card.light-theme {
+  background-color: #FFFFFF;
+  color: #333333;
+  border: 1px solid #E0E0E0;
+}
+
+.table-header {
+  margin-bottom: 20px;
+}
+
+.table-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.table-content {
+  flex: 1;
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  padding: 12px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.8;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+td {
+  padding: 12px 8px;
+  font-size: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+tr:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.table-card.light-theme th {
+  border-bottom: 1px solid #E0E0E0;
+}
+
+.table-card.light-theme td {
+  border-bottom: 1px solid #F0F0F0;
+}
+
+.table-card.light-theme tr:hover {
+  background-color: rgba(0, 0, 0, 0.02);
+}

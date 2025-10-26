@@ -1,0 +1,359 @@
+.chart-card {
+  padding: 20px;
+  border-radius: 8px;
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Specific heights for different chart types */
+.revenue-chart .chart-card {
+  height: 300px;
+}
+
+.location-chart .chart-card {
+  height: 300px;
+  padding: 12px;
+  overflow: hidden;
+}
+
+.chart-card.dark-theme {
+  background-color: #2C2C2C;
+  color: #E0E0E0;
+}
+
+.chart-card.light-theme {
+  background-color: #FFFFFF;
+  color: #333333;
+  border: 1px solid #E0E0E0;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.chart-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.chart-legend {
+  display: flex;
+  gap: 15px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.chart-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.donut-container {
+  position: relative;
+  height: 100%;
+}
+
+.map-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.map-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Compact layout for smaller containers */
+.location-chart .map-container {
+  min-height: 200px;
+  max-height: 200px;
+  overflow: hidden;
+}
+
+.location-chart .world-map {
+  flex: 0 0 120px;
+  min-height: 120px;
+  max-height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+  overflow: hidden;
+}
+
+.location-chart .world-map-svg {
+  height: 100px;
+  filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.3));
+}
+
+.location-chart .location-list {
+  flex: 1;
+  gap: 8px;
+  padding: 10px 0;
+  max-height: 80px;
+  overflow: hidden;
+}
+
+.location-chart .location-item {
+  padding: 6px 0;
+  font-size: 11px;
+  min-height: 18px;
+  display: flex;
+  align-items: center;
+}
+
+.location-chart .location-name {
+  min-width: 65px;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.location-chart .location-value {
+  min-width: 32px;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.location-chart .location-bar {
+  height: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Ensure content stays within bounds */
+.location-chart .chart-content {
+  height: 100%;
+  overflow: hidden;
+}
+
+.location-chart .chart-header {
+  margin-bottom: 10px;
+}
+
+.location-chart .chart-header h3 {
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Sales chart (donut) styling for smaller container */
+.sales-chart .chart-card {
+  height: 300px;
+  padding: 12px;
+  overflow: hidden;
+}
+
+.sales-chart .chart-content {
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.sales-chart .donut-container {
+  height: 140px;
+  flex: 0 0 140px;
+}
+
+.sales-chart .donut-legend {
+  margin-top: 6px;
+  gap: 4px;
+  flex: 1;
+  overflow: hidden;
+}
+
+.sales-chart .donut-legend-item {
+  font-size: 10px;
+  gap: 4px;
+  padding: 2px 0;
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sales-chart .donut-legend-item .legend-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+}
+
+.sales-chart .chart-header {
+  margin-bottom: 6px;
+}
+
+.sales-chart .chart-header h3 {
+  font-size: 13px;
+  margin: 0;
+}
+
+.world-map {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.map-visualization {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.world-map-svg {
+  width: 100%;
+  height: 140px;
+  opacity: 0.9;
+}
+
+/* Enhanced world map styling */
+.world-map-svg path {
+  transition: fill 0.3s ease;
+}
+
+.world-map-svg path:hover {
+  fill: #3A4A5A;
+}
+
+.location-markers circle {
+  filter: drop-shadow(0 0 8px currentColor);
+  transition: all 0.3s ease;
+}
+
+.location-markers circle:hover {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 12px currentColor);
+}
+
+.location-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.location-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.location-item:last-child {
+  border-bottom: none;
+}
+
+.location-name {
+  min-width: 90px;
+  font-weight: 500;
+  color: #E0E0E0;
+}
+
+.location-value {
+  min-width: 45px;
+  font-weight: 600;
+  color: #FFFFFF;
+  font-size: 13px;
+}
+
+.location-bar {
+  flex: 1;
+  height: 6px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #8B5CF6 0%, #3B82F6 100%);
+  border-radius: 3px;
+  transition: width 0.5s ease;
+  position: relative;
+}
+
+.bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.donut-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.chart-card.light-theme .location-bar {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.chart-card.light-theme .location-name {
+  color: #333333;
+}
+
+.chart-card.light-theme .location-value {
+  color: #000000;
+}
+
+.chart-card.light-theme .location-item {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.chart-card.light-theme .world-map-svg path {
+  fill: #E8F4FD;
+  stroke: #B0C4DE;
+}
+
+.chart-card.light-theme .world-map-svg path:hover {
+  fill: #D0E4F7;
+}
